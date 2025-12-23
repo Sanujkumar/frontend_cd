@@ -1,55 +1,47 @@
 "use client";
+
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useAuthStore } from "./useAuthStor";
+import { json } from "stream/consumers";
 
 export default function Navbar() {
   const router = useRouter();
-  const { role, setAuth, clearAuth } = useAuthStore();
 
-  useEffect(() => {
-    const storedRole = localStorage.getItem("role");
-    const storedToken = localStorage.getItem("token");
-    if (storedRole && storedToken) {
-      setAuth(storedRole, storedToken);
-    }
-  }, [setAuth]);   
+  const { user, token, setAuth, clearAuth } = useAuthStore(); 
 
   const handleLogout = () => {
-    localStorage.clear();
-    clearAuth();
+    clearAuth();  
     router.push("/login");
   };
-
-  
-   
 
   return (
     <nav className="flex justify-between items-center p-4 bg-blue-200 shadow h-16 w-full">
       <Link href="/" className="text-xl font-semibold">
-        🎟️ Redeem System
+        Home
       </Link>
 
       <div className="flex gap-3">
-        {role === "ADMIN" ? (
-          <>
-            <Button variant="link" onClick={() => router.push("/admin")}>
-              Admin Dashboard
-            </Button>
-           
-          </>
-        ) : role === "USER" ? (
-          <Button variant="link" onClick={() => router.push("/user")}>
-            User Dashboard  
+        {token && user?.role === "ADMIN" && (
+          <Button variant="link" onClick={() => router.push("/admin")}>
+            Admin Dashboard
           </Button>
-        ) : null}
+        )}
+   
+        {token && user?.role === "STUDENT" && (
+          <Button variant="link" onClick={() => router.push("/user")}>
+            Student Dashboard
+          </Button>
+        )}
 
-        <Button className="bg-blue-500" onClick={handleLogout}>
-          Logout
-        </Button>
+        {token && (
+          <Button className="bg-blue-500" onClick={handleLogout}>
+            Logout
+          </Button>
+        )}
       </div>
     </nav>
   );
-}  
+}

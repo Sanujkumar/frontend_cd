@@ -44,6 +44,14 @@ It includes role-based authentication (Admin/User), redeem code generation, rede
 
 ## ⚙️ Setup Instructions
 
-### 1️⃣ Clone the repository
+Role Persistence (Navbar Refresh Issue)
+
+To ensure the correct dashboard (Admin/User) shows after refresh:
+
+The role is saved in Zustand store and synchronized with localStorage.
+
+On page refresh, the app rehydrates the role automatically.
+
+The Navbar updates instantly to show the correct dashboard buttons.
 
 

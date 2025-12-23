@@ -1,15 +1,32 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-interface AuthState {
-  role: string | null;
+type User = {
+  id: number;
+  name: string;
+  email: string;
+  role: "ADMIN" | "STUDENT";
+  course: string;
+};
+
+type AuthState = {
   token: string | null;
-  setAuth: (role: string | null, token: string | null) => void;
+  user: User | null;
+  setAuth: (token: string, user: User) => void;
   clearAuth: () => void;
-}
+};
 
-export const useAuthStore = create<AuthState>((set) => ({
-  role: null,
-  token: null,
-  setAuth: (role, token) => set({ role, token }),
-  clearAuth: () => set({ role: null, token: null }),
-}));
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      token: null,
+      user: null,
+
+      setAuth: (token, user) => set({ token, user }),
+      clearAuth: () => set({ token: null, user: null }),
+    }),
+    {
+      name: "auth-storage", 
+    }
+  )
+);

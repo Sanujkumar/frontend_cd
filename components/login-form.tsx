@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+
 import {
   Card,
   CardContent,
@@ -22,11 +23,14 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useAuthStore } from "./useAuthStor";
+import { json } from "stream/consumers";
 
 
 export function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const {setAuth} = useAuthStore();  
 
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
@@ -55,11 +59,10 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
           password,
         }
       );
+      console.log("response",res);    
       console.log("token", res.data.token);
-        
-      console.log("role",res.data.user.role);    
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("role", res.data.user.role);
+      console.log("role",res.data.user.role);      
+      setAuth(res.data.token,res.data.user); 
       toast.success("Login successful!");
       router.push("/");  
     } catch (err: any) {

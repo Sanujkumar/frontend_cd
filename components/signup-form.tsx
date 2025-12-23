@@ -37,6 +37,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
     const emailRef = useRef<HTMLInputElement>(null);
     const passwordRef = useRef<HTMLInputElement>(null);
     const nameRef = useRef<HTMLInputElement>(null);
+    const courseRef = useRef<HTMLInputElement>(null);
 
     const router = useRouter();
 
@@ -48,8 +49,8 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
             const email = emailRef.current?.value;
             const password = passwordRef.current?.value;
             const name = nameRef.current?.value;
-
-            console.log(email,password,name,role);  
+            const course = courseRef.current?.value;
+            console.log(email,password,name,role,course);  
 
             if (!email || !password || !role || !name) {
                 toast.error("Please fill all fields!");
@@ -65,12 +66,13 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
                 email,
                 password,
                 role,
+                course
             });
             console.log(res.data.message);  
             toast.success("Register successful!");
             setTimeout(() => {
                 router.push("/login");
-            }, 800);
+            }, 400);
         } catch (err: any) {
             console.error(err);
             toast.error(err.response?.data?.message || "Signup failed!");
@@ -115,7 +117,16 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
                                 />
                             </Field>
 
-                            {/* Password */}
+                            <Field>
+                                <FieldLabel htmlFor="Course">Only for Students</FieldLabel>
+                                <Input
+                                    ref={courseRef}
+                                    id="course"
+                                    type="text"
+                                    placeholder="Btech,B.sc..."
+                                />
+                            </Field>
+
                             <Field>
                                 <FieldLabel htmlFor="password">Password</FieldLabel>
                                 <Input
@@ -127,7 +138,6 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
                                 />
                             </Field>
 
-                            {/* Role Selection */}
                             <Field>
                                 <FieldLabel>Role</FieldLabel>
                                 <Select onValueChange={(value) => setRole(value)}>
@@ -135,13 +145,13 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
                                         <SelectValue placeholder="Select role" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="USER">User</SelectItem>
+                                        <SelectItem value="STUDENT">Student</SelectItem>
                                         <SelectItem value="ADMIN">Admin</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </Field>
 
-                            {/* Submit Button */}
+
                             <Field className="flex flex-col items-center gap-2">
                                 <Button type="submit" disabled={loading}>
                                     {loading ? "Registering..." : "Register"}
@@ -156,5 +166,5 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
                 </CardContent>
             </Card>
         </div>
-    );
+    );  
 }
